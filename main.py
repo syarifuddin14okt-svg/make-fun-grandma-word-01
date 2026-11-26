@@ -27,10 +27,11 @@ def validate(word):
 
 def verify_output(path, word):
     """Read the written file back and confirm it holds exactly the word."""
-    with open(path, "r", encoding="utf-8") as handle:
-        written = handle.read()
-    if written != word:
+    with open(path, "rb") as handle:
+        raw = handle.read()
+    if raw != word.encode("utf-8"):
         raise SystemExit("output mismatch: file does not hold the word")
+    written = raw.decode("utf-8")
     if not validate(written):
         raise SystemExit("output invalid: must be 1-30 non-blank characters")
     return written
